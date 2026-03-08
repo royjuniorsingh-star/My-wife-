@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Nounou 💗</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ffd6e8,#fff5fa);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:50px;
+border-radius:28px;
+max-width:540px;
+box-shadow:0 12px 40px rgba(0,0,0,0.15);
+animation:fadeIn 1s ease;
+}
+
+h1{
+color:#ff4d88;
+margin-bottom:10px;
+}
+
+.arabic{
+font-size:20px;
+color:#ff6b9a;
+margin-bottom:15px;
+}
+
+p{
+font-size:18px;
+color:#555;
+line-height:1.7;
+}
+
+button{
+margin-top:25px;
+padding:14px 28px;
+border:none;
+border-radius:22px;
+background:#ff4d88;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.25s;
+}
+
+button:hover{
+background:#ff2f73;
+transform:scale(1.05);
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+opacity:.8;
+}
+
+@keyframes floatUp{
+from{transform:translateY(100vh);opacity:1;}
+to{transform:translateY(-10vh);opacity:0;}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:scale(.9);}
+to{opacity:1;transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 id="title">💗 My Nounou 💗</h1>
+
+<div class="arabic">أحبك يا نونو 🤍</div>
+
+<p id="message">
+Hey my beautiful wife.  
+I made something special just for you.  
+
+Keep clicking the button and let me show you how much you mean to me.
+</p>
+
+<button onclick="nextPage()">Next 💕</button>
+
+</div>
+
+<script>
+
+const pages = [
+
+{
+title:"My Nounou 💗",
+text:"You are one of the most special people in my life. Ever since you came into my world, everything has felt a little brighter."
+},
+
+{
+title:"Why You're Special",
+text:"Your kindness, your heart, and the way you care about others makes you truly beautiful. You are someone rare and precious."
+},
+
+{
+title:"My Favorite Person",
+text:"No matter the distance between us, my heart always feels close to you. You are the person I think about the most."
+},
+
+{
+title:"You Make Me Happy",
+text:"Talking to you, laughing with you, and sharing moments with you makes my days better."
+},
+
+{
+title:"I Appreciate You",
+text:"Thank you for being patient, caring, loving, and understanding. You deserve the world."
+},
+
+{
+title:"Our Future",
+text:"I look forward to all the moments we will share in the future. Thinking about it makes me smile."
+},
+
+{
+title:"Always Remember",
+text:"You are loved. You are important. You are special."
+},
+
+{
+title:"Forever My Nounou 💞",
+text:"No matter what happens, you will always have a special place in my heart. I love you."
+}
+
+];
+
+let page = 0;
+
+function nextPage(){
+
+page++;
+
+if(page < pages.length){
+
+document.getElementById("title").innerText = pages[page].title;
+document.getElementById("message").innerText = pages[page].text;
+
+}else{
+
+document.querySelector("button").style.display="none";
+
+document.getElementById("message").innerText +=
+"\n\nThe end of the pages... but my love for you keeps going forever 💗";
+
+}
+
+}
+
+function createHeart(){
+
+const heart = document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,350);
+
+</script>
+
+</body>
+</html>
